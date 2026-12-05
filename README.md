@@ -20,9 +20,9 @@ Or open `index.html` in Chrome from disk. It is one file. No install, no network
 
 ## What it is, and is not
 
-- A simulation on mock data. No real AI runs in it, and nothing leaves the page.
+- A simulation on mock data. No real AI runs in it, and nothing you do or type on the page leaves it. The live link counts visits: see "Visit counter" below.
 - A mock browser window, not Ace itself. Ace was not installed or run for this work; what is said about it comes from its public pages.
-- The 12 pictures are generated. Real site names appear only as text, including in the mock address bars. There are no real logos, no libraries and no outside addresses.
+- The 12 pictures are generated. Real site names appear only as text, including in the mock address bars. There are no real logos and no libraries. The only outside address is the visit counter.
 
 ## Tests
 
@@ -32,9 +32,14 @@ The page carries its own test: 463 checks that walk the whole flow with real cli
 sh tests/selftest.sh
 ```
 
+## Visit counter
+
+The live link adds 1 to a plain counter each time the page is opened: the download count of a 43-byte file in this repository's `counters` release, on GitHub, where the page is already hosted. No cookies, no id, nothing about the visitor, nothing from the page. It is off when the file is opened from disk and in test runs. To leave your own visits out, open the link once with `#nocount` at the end.
+
 ## Versions
 
-- `v1.1` (5 Dec 2026): every amount Ace states leads with the reader's own currency (pounds in this scene), marked "about", with the page's own price beside it. This is the live version.
+- `v1.2` (5 Dec 2026): the live link counts visits (see above). The prototype itself is unchanged. This is the live version.
+- `v1.1` (5 Dec 2026): every amount Ace states leads with the reader's own currency (pounds in this scene), marked "about", with the page's own price beside it.
 - `v1.0` (5 Dec 2026): the first version.
 
 ## Licence

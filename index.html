@@ -4658,5 +4658,22 @@ async function selftest(){
   }
 }
 </script>
+<script>
+/* Visit counter, live link only. Each visit adds 1 to a plain counter on GitHub, where this page is
+   hosted: the download count of a 43-byte file in this repository's "counters" release.
+   No cookies, no id, nothing about the visitor, nothing from the page. Off when the file is opened
+   from disk, in test runs, and in a browser that once opened the link with #nocount. See README. */
+(function () {
+  try {
+    if (location.hostname !== "broddo-baggins.github.io") return;
+    var h = location.hash || "";
+    if (/^#(selftest|shot)/.test(h)) return;
+    var off = false;
+    try { if (h === "#nocount") localStorage.setItem("ace-nocount", "1"); off = localStorage.getItem("ace-nocount") === "1"; } catch (e) { off = h === "#nocount"; }
+    if (off) return;
+    new Image().src = "https://github.com/broddo-baggins/ace-trip-brief/releases/download/counters/visit.gif";
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

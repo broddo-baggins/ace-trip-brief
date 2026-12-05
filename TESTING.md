@@ -22,11 +22,11 @@ Needs Chrome and Node 22 or later. It runs these sizes and prints one line each:
 
 Why the phone size runs differently: headless Chrome widens any window under 500 px to 500 px, so a plain `--window-size=390,844` really tests 500 px.
 
-Last run, 5 Dec 2026, on `v1.1`: all five pass.
+Last run, 5 Dec 2026, on `v1.2`: all five pass.
 
 ## Other checks made before each release
 
-- No outside address in the file: no `http` in any `src`, `href` or `url()`, no `@import`, no `fetch`.
+- One outside address in the file, the visit counter (see README): it is used on the live link only, never from disk and never in a test run. No other `http` in any `src`, `href` or `url()`, no `@import`, no `fetch`.
 - The pictures are unchanged from the release before, compared by hash.
 - File size under 1.5 MB.
 
