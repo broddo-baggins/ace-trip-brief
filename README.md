@@ -26,7 +26,7 @@ Or open `index.html` in Chrome from disk. It is one file. No install, no network
 
 ## Tests
 
-The page carries its own test: 459 checks that walk the whole flow with real clicks. See [TESTING.md](TESTING.md).
+The page carries its own test: 463 checks that walk the whole flow with real clicks. See [TESTING.md](TESTING.md).
 
 ```
 sh tests/selftest.sh
@@ -34,7 +34,8 @@ sh tests/selftest.sh
 
 ## Versions
 
-`v1.0` is the first version (5 Dec 2026).
+- `v1.1` (5 Dec 2026): every amount Ace states leads with the reader's own currency (pounds in this scene), marked "about", with the page's own price beside it. This is the live version.
+- `v1.0` (5 Dec 2026): the first version.
 
 ## Licence
 

@@ -4,7 +4,7 @@
 
 Opened with `#selftest` at the end of the address, the page walks its whole flow and every listed reaction by dispatching real clicks. After each step it checks the expected state, then writes `SELFTEST PASS` or `SELFTEST FAIL: <step>` into the element `#selftest-result`. Any console error also fails it. Without `#selftest` the test does nothing.
 
-- Size: 459 checks.
+- Size: 463 checks.
 - It runs on Chrome's virtual clock with a 20 second budget and takes about 16 seconds.
 
 ## Run it
@@ -22,7 +22,7 @@ Needs Chrome and Node 22 or later. It runs these sizes and prints one line each:
 
 Why the phone size runs differently: headless Chrome widens any window under 500 px to 500 px, so a plain `--window-size=390,844` really tests 500 px.
 
-Last run, 5 Dec 2026, on `v1.0`: all five pass.
+Last run, 5 Dec 2026, on `v1.1`: all five pass.
 
 ## Other checks made before each release
 
