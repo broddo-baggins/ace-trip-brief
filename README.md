@@ -1,0 +1,41 @@
+# Ace trip brief: a playable prototype
+
+A product prototype about Ace, an AI browser.
+
+The scene: one person planning two weeks in Japan with 14 tabs open. The idea: after one yes per trip, the browser keeps a live brief of what is decided, what is open and what conflicts across the trip's tabs. It speaks up unasked only when a loss is about to happen: two tabs that disagree, or a free-cancellation date about to pass.
+
+## Open it
+
+**Live: https://broddo-baggins.github.io/ace-trip-brief/**
+
+Or open `index.html` in Chrome from disk. It is one file. No install, no network, no account.
+
+## What to try
+
+1. Answer "Check my trip" in the first line from Ace.
+2. Press "Walk me through" in the dark bar at the top ("Guide" on a phone). It leads you step by step.
+3. Change the flight date on the flights tab, or close a hotel tab, and watch the brief react.
+4. "Jump to 22 Mar" shows the cancellation warning, once a hotel is decided and the brief is closed.
+5. "Build notes" shows the notes for engineers. "Restart" starts over.
+
+## What it is, and is not
+
+- A simulation on mock data. No real AI runs in it, and nothing leaves the page.
+- A mock browser window, not Ace itself. Ace was not installed or run for this work; what is said about it comes from its public pages.
+- The 12 pictures are generated. Real site names appear only as text, including in the mock address bars. There are no real logos, no libraries and no outside addresses.
+
+## Tests
+
+The page carries its own test: 459 checks that walk the whole flow with real clicks. See [TESTING.md](TESTING.md).
+
+```
+sh tests/selftest.sh
+```
+
+## Versions
+
+`v1.0` is the first version (5 Dec 2026).
+
+## Licence
+
+No licence is chosen yet. Until one is added, all rights are reserved.
