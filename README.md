@@ -38,4 +38,4 @@ sh tests/selftest.sh
 
 ## Licence
 
-No licence is chosen yet. Until one is added, all rights are reserved.
+All rights reserved. See [LICENSE](LICENSE).
