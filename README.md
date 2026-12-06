@@ -16,7 +16,9 @@ Or open `index.html` in Chrome from disk. It is one file. No install, no network
 2. Press "Walk me through" in the dark bar at the top ("Guide" on a phone). It leads you step by step.
 3. Change the flight date on the flights tab, or close a hotel tab, and watch the brief react.
 4. "Jump to 22 Mar" shows the cancellation warning, once a hotel is decided and the brief is closed.
-5. "Build notes" shows the notes for engineers. "Restart" starts over.
+5. Open the folded row at the foot of the brief and press "Take it with you": a day-by-day trip sheet with Save as PDF, Copy as text and Add to calendar.
+6. Reload the page after saying yes: the trip comes back as you left it. "Your trips" is the link at the foot of the brief.
+7. "Build notes" shows the notes for engineers. Its second view, "What Ace records", shows the events, the funnel and the north star for your visit. "Restart" starts over.
 
 ## What it is, and is not
 
@@ -26,7 +28,7 @@ Or open `index.html` in Chrome from disk. It is one file. No install, no network
 
 ## Tests
 
-The page carries its own test: 463 checks that walk the whole flow with real clicks. See [TESTING.md](TESTING.md).
+The page carries its own test: 691 checks in four runs that walk the whole flow with real clicks. See [TESTING.md](TESTING.md).
 
 ```
 sh tests/selftest.sh
@@ -34,11 +36,12 @@ sh tests/selftest.sh
 
 ## Visit counter
 
-The live link adds 1 to a plain counter each time the page is opened: the download count of a 43-byte file in this repository's `counters` release, on GitHub, where the page is already hosted. No cookies, no id, nothing about the visitor, nothing from the page. It is off when the file is opened from disk and in test runs. To leave your own visits out, open the link once with `#nocount` at the end.
+The live link adds 1 to a plain counter when the page is opened, and when a visit first reaches each of nine steps (said yes, brief opened, a conflict fixed, the Doc step, the calendar, the trip sheet, a way out of the sheet, Build notes, the guide). Each counter is the download count of a 43-byte file in this repository's `counters` release, on GitHub, where the page is already hosted. No cookies, no id, nothing about the visitor, nothing from the page. It is off when the file is opened from disk and in test runs. To leave your own visits out, open the link once with `#nocount` at the end.
 
 ## Versions
 
-- `v1.2` (5 Dec 2026): the live link counts visits (see above). The prototype itself is unchanged. This is the live version.
+- `v1.3` (6 Dec 2026): a summary line under the trip's name; the trip is saved and comes back after a reload; "Take it with you" (trip sheet, PDF, text, calendar); "What Ace records" in Build notes; the visit counter also counts steps reached. This is the live version.
+- `v1.2` (5 Dec 2026): the live link counts visits (see above). The prototype itself is unchanged.
 - `v1.1` (5 Dec 2026): every amount Ace states leads with the reader's own currency (pounds in this scene), marked "about", with the page's own price beside it.
 - `v1.0` (5 Dec 2026): the first version.
 

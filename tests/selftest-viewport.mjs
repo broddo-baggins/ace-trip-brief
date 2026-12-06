@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs the prototype's #selftest in a CDP tab at an exact viewport on the virtual clock.
-// Usage: node tests/selftest-viewport.mjs <port> <WxH[m]> <budget ms> [dark]
-const [port, size, budget, scheme] = process.argv.slice(2);
+// Usage: node tests/selftest-viewport.mjs <port> <WxH[m]> <budget ms> [light|dark] [trip|metrics|summary]
+const [port, size, budget, scheme, run] = process.argv.slice(2);
 const m = size.match(/^(\d+)x(\d+)(m?)$/);
 const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
 const ws = new WebSocket(t.webSocketDebuggerUrl);
@@ -16,7 +16,7 @@ await send('Page.enable'); await send('Runtime.enable'); await send('Page.bringT
 await send('Emulation.setDeviceMetricsOverride', { width: +m[1], height: +m[2], deviceScaleFactor: m[3] ? 2 : 1, mobile: !!m[3] });
 await send('Emulation.setTouchEmulationEnabled', { enabled: !!m[3] });
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme || 'light' }] });
-const url = 'file://' + encodeURI(process.cwd() + '/index.html') + '#selftest';
+const url = 'file://' + encodeURI(process.cwd() + '/index.html') + '#selftest' + (run ? '=' + run : '');
 await send('Emulation.setVirtualTimePolicy', { policy: 'pause' });
 await send('Page.navigate', { url });
 await send('Emulation.setVirtualTimePolicy', { policy: 'pauseIfNetworkFetchesPending', budget: +budget });
