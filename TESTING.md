@@ -22,7 +22,7 @@ Needs Chrome and Node 22 or later. It runs these sizes and prints one line each:
 
 Why the phone size runs differently: headless Chrome widens any window under 500 px to 500 px, so a plain `--window-size=390,844` really tests 500 px.
 
-Last run, 6 Dec 2026, on `v1.3.1`: all twelve pass from disk, and all four runs pass on the live link at 1440 x 900.
+Last run, 6 Dec 2026, on `v1.3.2`: all twelve pass from disk.
 
 ## Other checks made before each release
 

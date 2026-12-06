@@ -40,7 +40,8 @@ The live link adds 1 to a plain counter when the page is opened, and when a visi
 
 ## Versions
 
-- `v1.3.1` (6 Dec 2026): an empty inline page icon, so the browser asks the host for nothing but the page. This is the live version.
+- `v1.3.2` (6 Dec 2026): on a phone the top bar fits at the end of the demo; "What Ace records" lists its numbers without bars; the first warning comes about 2 seconds after the yes. This is the live version.
+- `v1.3.1` (6 Dec 2026): an empty inline page icon, so the browser asks the host for nothing but the page.
 - `v1.3` (6 Dec 2026): a summary line under the trip's name; the trip is saved and comes back after a reload; "Take it with you" (trip sheet, PDF, text, calendar); "What Ace records" in Build notes; the visit counter also counts steps reached.
 - `v1.2` (5 Dec 2026): the live link counts visits (see above). The prototype itself is unchanged.
 - `v1.1` (5 Dec 2026): every amount Ace states leads with the reader's own currency (pounds in this scene), marked "about", with the page's own price beside it.
