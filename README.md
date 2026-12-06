@@ -10,21 +10,21 @@ The scene: one person planning two weeks in Japan with 14 tabs open.
 
 The idea: after one yes per trip, the browser keeps a live brief of what is decided, what is open and what conflicts across the trip's tabs.
 
-It speaks up unasked only when a loss is about to happen: two tabs that disagree, or a free-cancellation date about to pass.
-
 ## How it works
 
+Ace speaks up unasked only when a loss is about to happen: two tabs that disagree, or a free-cancellation date about to pass.
+
 <p align="center">
-  <img src="docs/how-it-works.png" width="400" alt="Flowchart. 14 tabs open. After one yes per trip, Ace keeps a live trip brief: decided, open, conflicting. Is a loss about to happen? No: Ace stays quiet. Yes: Ace speaks up unasked, for two tabs that disagree or a free-cancellation date about to pass. You fix it, and the brief updates.">
+  <img src="docs/how-it-works.png" width="400" alt="Flowchart. 14 tabs open. You say yes, once per trip. Ace keeps a live trip brief: decided, open, conflicting. Is a loss about to happen? No: Ace stays quiet. Yes: Ace speaks up unasked, for two tabs that disagree or a free-cancellation date about to pass. You fix it, and the brief updates.">
 </p>
 
-The same moments on a phone: the question from Ace, a warning, the brief.
+Three moments on a phone: the question from Ace, a warning, the brief.
 
 ![Three phone screenshots of the prototype. First, the question from Ace: "This looks like one trip across 12 tabs. Want Ace to check them against each other?" Second, a warning that the hotel starts the night before the flight lands. Third, the trip brief with 2 conflicts, 4 open and 3 decided.](docs/phone-strip.png)
 
 ## What to try
 
-Open the live link, or open `index.html` in Chrome from disk. It is one file. No install, no network, no account.
+Open the live link, or open `index.html` in Chrome from disk. It is one file and needs no install, no network and no account.
 
 1. Answer "Check my trip" in the first line from Ace.
 2. Press "Walk me through" in the dark bar at the top ("Guide" on a phone). It leads you step by step.
@@ -42,7 +42,7 @@ Open the live link, or open `index.html` in Chrome from disk. It is one file. No
 
 ## Tests
 
-The page carries its own test: 691 checks in four runs that walk the whole flow with real clicks. Last run, 6 Dec 2026, on `v1.3.2`: all twelve pass from disk (four runs at 1440 x 900, and four at a 390 x 844 phone size in light and in dark). See [TESTING.md](TESTING.md).
+The page carries its own test: 691 checks in four runs that walk the whole flow with real clicks. Last run, 6 Dec 2026, on `v1.3.2`: all twelve runs pass from disk. That is the four runs at 1440 x 900, and the same four at a 390 x 844 phone size in light and in dark. See [TESTING.md](TESTING.md).
 
 ```
 sh tests/selftest.sh
