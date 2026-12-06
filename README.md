@@ -1,24 +1,38 @@
 # Ace trip brief: a playable prototype
 
-A product prototype about Ace, an AI browser.
-
-The scene: one person planning two weeks in Japan with 14 tabs open. The idea: after one yes per trip, the browser keeps a live brief of what is decided, what is open and what conflicts across the trip's tabs. It speaks up unasked only when a loss is about to happen: two tabs that disagree, or a free-cancellation date about to pass.
-
-## Open it
+A product prototype about Ace, an AI browser. The browser keeps a live brief of a trip planned across many open tabs.
 
 **Live: https://broddo-baggins.github.io/ace-trip-brief/**
 
-Or open `index.html` in Chrome from disk. It is one file. No install, no network, no account.
+[![The prototype: a mock browser window with the trip's tabs along the top and a hotel page open. Beside it the trip brief says the hotel starts the night before you land, shows the one paid, unused night, and offers to move check-in to 28 Mar.](docs/hero.png)](https://broddo-baggins.github.io/ace-trip-brief/)
+
+The scene: one person planning two weeks in Japan with 14 tabs open.
+
+The idea: after one yes per trip, the browser keeps a live brief of what is decided, what is open and what conflicts across the trip's tabs.
+
+It speaks up unasked only when a loss is about to happen: two tabs that disagree, or a free-cancellation date about to pass.
+
+## How it works
+
+<p align="center">
+  <img src="docs/how-it-works.png" width="400" alt="Flowchart. 14 tabs open. After one yes per trip, Ace keeps a live trip brief: decided, open, conflicting. Is a loss about to happen? No: Ace stays quiet. Yes: Ace speaks up unasked, for two tabs that disagree or a free-cancellation date about to pass. You fix it, and the brief updates.">
+</p>
+
+The same moments on a phone: the question from Ace, a warning, the brief.
+
+![Three phone screenshots of the prototype. First, the question from Ace: "This looks like one trip across 12 tabs. Want Ace to check them against each other?" Second, a warning that the hotel starts the night before the flight lands. Third, the trip brief with 2 conflicts, 4 open and 3 decided.](docs/phone-strip.png)
 
 ## What to try
 
+Open the live link, or open `index.html` in Chrome from disk. It is one file. No install, no network, no account.
+
 1. Answer "Check my trip" in the first line from Ace.
 2. Press "Walk me through" in the dark bar at the top ("Guide" on a phone). It leads you step by step.
-3. Change the flight date on the flights tab, or close a hotel tab, and watch the brief react.
-4. "Jump to 22 Mar" shows the cancellation warning, once a hotel is decided and the brief is closed.
+3. Change the flight date on the flights tab, or close a hotel tab. Watch the brief react.
+4. Decide on a hotel, close the brief, then press "Jump to 22 Mar". The cancellation warning shows.
 5. Open the folded row at the foot of the brief and press "Take it with you": a day-by-day trip sheet with Save as PDF, Copy as text and Add to calendar.
-6. Reload the page after saying yes: the trip comes back as you left it. "Your trips" is the link at the foot of the brief.
-7. "Build notes" shows the notes for engineers. Its second view, "What Ace records", shows the events, the funnel and the north star for your visit. "Restart" starts over.
+6. Reload the page any time after the yes. The trip comes back as you left it. "Your trips" is the link at the foot of the brief.
+7. Press "Build notes" for the notes for engineers. Its second view, "What Ace records", shows the events, the funnel and the north star for your visit. "Restart" starts over.
 
 ## What it is, and is not
 
@@ -28,11 +42,13 @@ Or open `index.html` in Chrome from disk. It is one file. No install, no network
 
 ## Tests
 
-The page carries its own test: 691 checks in four runs that walk the whole flow with real clicks. See [TESTING.md](TESTING.md).
+The page carries its own test: 691 checks in four runs that walk the whole flow with real clicks. Last run, 6 Dec 2026, on `v1.3.2`: all twelve pass from disk (four runs at 1440 x 900, and four at a 390 x 844 phone size in light and in dark). See [TESTING.md](TESTING.md).
 
 ```
 sh tests/selftest.sh
 ```
+
+Needs Chrome and Node 22 or later.
 
 ## Visit counter
 
