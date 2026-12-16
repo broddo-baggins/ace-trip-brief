@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Runs the prototype's #selftest in a CDP tab at an exact viewport on the virtual clock.
-// Usage: node tests/selftest-viewport.mjs <port> <WxH[m]> <budget ms> [light|dark] [trip|metrics|summary]
+// Usage: node tests/selftest-viewport.mjs <port> <WxH[m]> <budget ms> [light|dark] [trip|metrics|summary|pick|finish]
 const [port, size, budget, scheme, run] = process.argv.slice(2);
 const m = size.match(/^(\d+)x(\d+)(m?)$/);
 const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();

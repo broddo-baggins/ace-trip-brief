@@ -27,12 +27,13 @@ Three moments on a phone: the question from Ace, a warning, the brief.
 Open the live link, or open `index.html` in Chrome from disk. It is one file and needs no install, no network and no account.
 
 1. Answer "Check my trip" in the first line from Ace.
-2. Press "Walk me through" in the dark bar at the top ("Guide" on a phone). It leads you step by step.
-3. Change the flight date on the flights tab, or close a hotel tab. Watch the brief react.
-4. Decide on a hotel, close the brief, then press "Jump to 22 Mar". The cancellation warning shows.
-5. Open the folded row at the foot of the brief and press "Take it with you": a day-by-day trip sheet with Save as PDF, Copy as text and Add to calendar.
-6. Reload the page any time after the yes. The trip comes back as you left it. "Your trips" is the link at the foot of the brief.
-7. Press "Build notes" for the notes for engineers. Its second view, "What Ace records", shows the events, the funnel and the north star for your visit. "Restart" starts over.
+2. Press "Show me", then "Move check-in to 28 Mar". The hotel decision comes next: Ace's pick with its reason, the three hotels priced for the same 4 nights, and a Choose button that says what it does ("Parks the other two tabs. Nothing is booked."). Undo puts things back.
+3. Press "Walk me through" in the dark bar at the top ("Guide" on a phone). It leads you step by step.
+4. Change the flight date on the flights tab, or close a hotel tab. Watch the brief react.
+5. Choose a hotel, close the brief, then press "Jump to 22 Mar". The cancellation warning shows.
+6. Open the folded row at the foot of the brief and press "Take it with you": a day-by-day trip sheet with Save as PDF, Copy as text and Add to calendar.
+7. Reload the page any time after the yes. The trip comes back as you left it. "Your trips" is the link at the foot of the brief.
+8. Press "Build notes" for the notes for engineers. Its second view, "What Ace records", shows the events, the funnel and the north star for your visit. "Restart" starts over.
 
 ## What it is, and is not
 
@@ -42,7 +43,7 @@ Open the live link, or open `index.html` in Chrome from disk. It is one file and
 
 ## Tests
 
-The page carries its own test: 691 checks in four runs that walk the whole flow with real clicks. Last run, 6 Dec 2026, on `v1.3.2`: all twelve runs pass from disk. That is the four runs at 1440 x 900, and the same four at a 390 x 844 phone size in light and in dark. See [TESTING.md](TESTING.md).
+The page carries its own test: 860 checks in six runs that walk the whole flow with real clicks. Last run, 16 Dec 2026, on `v1.4`: all eighteen runs pass from disk. That is the six runs at 1440 x 900, and the same six at a 390 x 844 phone size in light and in dark. See [TESTING.md](TESTING.md).
 
 ```
 sh tests/selftest.sh
@@ -56,7 +57,8 @@ The live link adds 1 to a plain counter when the page is opened, and when a visi
 
 ## Versions
 
-- `v1.3.2` (6 Dec 2026): on a phone the top bar fits at the end of the demo; "What Ace records" lists its numbers without bars; the first warning comes about 2 seconds after the yes. This is the live version.
+- `v1.4` (16 Dec 2026): a simpler hotel decision. After the check-in fix the hotel decision comes first, with Ace's pick and the plain reason for it. The three hotels are priced for the same 4 nights, and a missing price is said and can be typed in. Ace's pick, your selection and keyboard focus each look different. The Choose button stays in view and says it parks the other tabs and books nothing. The tabs a conflict came from are marked. The Doc block has a Remove button. Focus stays on a control after each action. This is the live version.
+- `v1.3.2` (6 Dec 2026): on a phone the top bar fits at the end of the demo; "What Ace records" lists its numbers without bars; the first warning comes about 2 seconds after the yes.
 - `v1.3.1` (6 Dec 2026): an empty inline page icon, so the browser asks the host for nothing but the page.
 - `v1.3` (6 Dec 2026): a summary line under the trip's name; the trip is saved and comes back after a reload; "Take it with you" (trip sheet, PDF, text, calendar); "What Ace records" in Build notes; the visit counter also counts steps reached.
 - `v1.2` (5 Dec 2026): the live link counts visits (see above). The prototype itself is unchanged.
