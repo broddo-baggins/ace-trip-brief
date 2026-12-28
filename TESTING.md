@@ -1,39 +1,48 @@
 # Testing
 
-## The self-test inside the page
-
-Opened with `#selftest` at the end of the address, the page walks its whole flow and every listed reaction by dispatching real clicks. After each step it checks the expected state, then writes `SELFTEST PASS` or `SELFTEST FAIL: <step>` into the element `#selftest-result`. Any console error also fails it. Without `#selftest` the test does nothing.
-
-- Size: 860 checks in six runs. `#selftest` is the main flow (about 16 seconds). `#selftest=trip` covers the saved trip, the calendar and the trip sheet. `#selftest=metrics` covers What Ace records, a privacy check on every recorded value, and the visit counter with made-up settings. `#selftest=summary` covers the summary line. `#selftest=pick` covers Ace's hotel pick and where each of its facts was read. `#selftest=finish` covers the hotel decision: first use without help, like-for-like prices, the three looks, the Choose button in view, Undo, the ways back, keyboard focus after each action, and the Doc's Insert and Remove. The last five take under 4 seconds each.
-- Each run is on Chrome's virtual clock with its own 20 second budget.
-
-## Run it
+## The self-test
 
 ```
-sh tests/selftest.sh
+zsh tests/run.sh                          the page, every run
+zsh tests/run.sh index.html look,undo     only the runs whose name starts with these words
 ```
 
-Needs Chrome and Node 22 or later. It runs these sizes and prints one line each:
+Needs zsh, Chrome and Node 22 or later. It starts its own headless Chrome with its own profile, walks the page, writes the result and closes that Chrome. It installs nothing, and nothing leaves the machine. The last line is `SELFTEST PASS` or `SELFTEST FAIL: n of m checks`; the exit code is 0 or 1.
 
-| Size | How |
-|---|---|
-| 1440 x 900: all six runs | headless Chrome |
-| 390 x 844 phone: all six runs, light and dark | exact viewport through Chrome's debugging interface (`tests/selftest-viewport.mjs`) |
+Last run, 28 Dec 2026, on `v2.0`: 9,320 checks in 93 runs, all pass from disk.
 
-Why the phone size runs differently: headless Chrome widens any window under 500 px to 500 px, so a plain `--window-size=390,844` really tests 500 px.
+| Runs | What they check | Sizes |
+|---|---|---|
+| `look` | every state: no word cut or covered, contrast 4.5 to 1 measured on the pixels, 44 px for a thumb, at most 25 words from Ace, one main action | 1440 x 900, 1280 x 720, 390 x 844, 360 x 640, light and dark |
+| `path` | the whole story by real presses: the question, the empty night, the fix, the hotels, the trains, the trip, the Doc | 1440, 390 |
+| `facts` | every number is worked out again from `tests/facts.md`, and the tab a fact names says the same | 1440, 390 |
+| `pages` | the 14 tab pages can be read, and each picture has a text | 1440, 390, light and dark |
+| `undo` | Undo gives back exactly the state before, step by step and all the way | 1440, 390 |
+| `motion` | nothing over 800 ms, nothing goes past its end, pictures do not cross, reduced motion stands still | 1440, 390 |
+| `keys` | the keyboard alone: the whole path, focus that is seen and never lost | 1440 |
+| `rooms` | Ask Ace, the walk through, Build notes and What Ace records, the last free day, the trip sheet, the calendar file, the trip kept after a reload | 1440, 390, light and dark |
+| `more` | Ask Ace on an open tab, the Kyoto question settled on its page, a trip that changes after it went into the Doc, one Saturday in the trip sheet | 1440, 390 |
+| `back` | "That's not right" on the empty night and on the pick, and the day of the flight: the pictures, the tabs, the sheet, the calendar file and the Doc follow, and Ace never says the same thing twice | 1440, 1280, 390, 360, light and dark |
+| `preview` | the Doc's preview follows every change while it is open; the Doc holds exactly what was on the screen at "Add it", also after later changes and a reload; Undo takes it out in front of you | 1440, 390, light and dark, and 1024 |
+| `wide` | every state at the widths between a phone and a laptop, on the narrowest phone and on a low laptop: nothing cut or covered, every button whole and in reach | 744, 768, 820, 900, 1024, 1180, 320 and 1366 x 657, light and dark |
+| `ways` | the browser's Back and Forward, Ask Ace before there is anything to show, "Forget this trip", the tab named for four nights | 1440, 390 |
+| `labels` | a label leaves where it stands and never turns into another | 1440, 390, 1024 |
+| `short` | how many presses of Tab to the first buttons | 1440 |
+| `count` | the visit counter with made-up settings: one count a step, nothing else in it, never from a file on disk or after `#nocount` | 1440 |
+| `real` | the path again on the real clock | 1440, 390 |
 
-Last run, 16 Dec 2026, on `v1.4`: all eighteen pass from disk.
+All runs but `real` move the page's clock by hand, 1/60 of a second at a time, so motion is measured exactly on a busy machine too.
 
-## Other checks made before each release
+## Also true of the page
 
-- One outside address in the file, the visit counter (see README): it is used on the live link only, never from disk and never in a test run (the test checks this with made-up settings, and checks that the two settings name this page's own counter and host). No other `http` in any `src`, `href` or `url()`, no `@import`, no `fetch`.
-- The pictures are unchanged from the release before, compared by hash.
-- File size under 1.6 MB (1.59 MB in `v1.4`; it was under 1.5 MB up to `v1.3.2`).
+- One outside address in the page, the visit counter (see README). It is used on the live link only.
+- File size about 2 MB: 16 pictures and two font weights are inside the file.
 
 ## What is not covered
 
-- No real person has used it: no first-time user test and no timing.
+- No test with first-time users, and no timing.
 - No real phone, no Safari or Firefox, no screen reader pass.
-- Motion was judged from frozen frames, not watched live.
-- No real calendar app has opened the calendar file, and no real printer or PDF viewer the trip sheet.
-- In a very short window (568 px high) the "Walk me through" check fails. Not fixed.
+- Motion was measured and seen in frames, not watched live.
+- No real calendar app has opened the calendar file.
+- Between 390 and 1280 px, six widths were tested, not every one.
+- Back and Forward were tested as history steps, not as a swipe on a real phone.
