@@ -9,7 +9,7 @@ zsh tests/run.sh index.html look,undo     only the runs whose name starts with t
 
 Needs zsh, Chrome and Node 22 or later. It starts its own headless Chrome with its own profile, walks the page, writes the result and closes that Chrome. It installs nothing, and nothing leaves the machine. The last line is `SELFTEST PASS` or `SELFTEST FAIL: n of m checks`; the exit code is 0 or 1.
 
-Last run, 28 Dec 2026, on `v2.0.1`: 9,474 checks in 99 runs, all pass from disk.
+Last run, 29 Dec 2026, on `v2.0.2`: 12,841 checks in 141 runs, all pass from disk.
 
 | Runs | What they check | Sizes |
 |---|---|---|
@@ -30,6 +30,15 @@ Last run, 28 Dec 2026, on `v2.0.1`: 9,474 checks in 99 runs, all pass from disk.
 | `resized` | the empty night while the window changes its size: the words are those of the new size, and none lies on another | six changes, between 720 and 1440 wide |
 | `sideways` | the empty night on a phone held sideways: both amounts can be read, nothing cut or covered, also turned upright and back | 844 x 390, 844 x 340, 812 x 375, 932 x 430, light and dark |
 | `ways` | the browser's Back and Forward, Ask Ace before there is anything to show, "Forget this trip", the tab named for four nights | 1440, 390 |
+| `layer` | each thing that opens over the page (the trip sheet, Ask Ace, Build notes, the walk through, the last free day) and the browser's Back: it closes, the trip and the keyboard are where they were, Forward opens it as it was left; closed any other way, ten times over or by a reload it leaves no step behind; with nothing open Back leaves the page | 1440, 390 |
+| `stack` | two and three things open: one Back for each, the last one first, or the one on top where one lies over the other; the page under them stands where it stood | 1440, 390 |
+| `top` | a tab opened from inside Ask Ace where Ask Ace lies over it, at three steps of the trip: Back closes Ask Ace first and the screen is seen to change, the next Back closes the tab; the same by X and Escape, with Forward, a reload and ten times over | 390 x 664, 360 x 640, 390 x 844, 1024 x 768 |
+| `top-notes` | Build notes over Ask Ace, over a tab, over the trip sheet and over the button the walk through points at: what is on top goes first; side by side, the last one opened | 1440, 1024, 390 |
+| `during` | with something open: the calendar file and the PDF, Undo, the walk through along the path, Back and Forward pressed fast, "Forget this trip", Restart; nothing moves a second time after Back | 1440, 390 |
+| `walk-path` | "Walk me through" by Next only, by the ringed buttons only, and back to the first step by Back only: the words, the ring on the right button, nothing important covered, each step given to a screen reader once; after the last note nothing is pointed at | 1440, 1024, 768, 390, 360, and dark at 1440 and 390 |
+| `walk-ways` | every way off its path: "Not now", "Leave it", "That's not right", a tab, Ask Ace, Build notes, a flight moved, a double press on Next; closed at every step by its X, Escape and the browser's Back; opened when the three steps are done; the number never jumps | 1440, 1024, 768, 390, 360 |
+| `walk-tabs` | the walk through over the flight's tab and the hotel's tab: its note never covers the day and the landing, the price and the check-in, also after the page was scrolled; the last note touches no button of the three hotels and stands beside Ace's pick, not on it (768 px wide its edge reaches over it) | 1440 x 900, 1280 x 720, 1920 x 1000, 1024 x 768, 768 x 1024 |
+| `walk-keys` | the walk through by the keyboard alone, with reduced motion | 1440, 390 |
 | `labels` | a label leaves where it stands and never turns into another | 1440, 390, 1024 |
 | `short` | how many presses of Tab to the first buttons | 1440 |
 | `count` | the visit counter with made-up settings: one count a step, nothing else in it, never from a file on disk or after `#nocount` | 1440 |

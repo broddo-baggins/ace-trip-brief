@@ -464,6 +464,8 @@ for (const s of [1440, 390]) for (const dark of [false, true]) RUNS[`rooms-${s}-
 require('./more.js')(RUNS, { SIZES, MAP, look });
 /* the Doc's preview, every width, and the ways in and out */
 require('./keep.js')(RUNS, { SIZES, MAP, look, alike });
+/* "Walk me through": three steps and a last note */
+require('./walk.js')(RUNS, { SIZES, look, alike });
 /* "That's not right", and the flight date */
 require('./back.js')(RUNS, { SIZES, MAP, look, alike, facts });
 

@@ -430,21 +430,30 @@ button:active{transform:scale(.97)}
 .x-strip .x-t::before{content:"";position:absolute;inset:-8px 0 0}
 .x-strip .x-t[aria-pressed=true]{color:var(--ink);background:var(--lilac-2)}
 .proto{position:relative}.proto button[data-act=restart]{order:3}
-.x-line{display:none}
 
-/* the guide: the prototype talking, not Ace. System type, a plain note, a ring */
+/* the guide: the prototype talking, not Ace. System type, a plain white note in light and dark, a ring */
 .x-guide{z-index:90;font-family:var(--sys)}
 .x-guide>*{pointer-events:none}
 .x-ring{position:absolute;left:0;top:0;border-radius:17px;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ring,#7238e1);opacity:0;transition:opacity .16s ease}
 .x-ring.on{opacity:1}
-.x-tip{position:absolute;left:0;top:0;max-width:238px;opacity:0;transition:opacity .16s ease;visibility:hidden}
+.x-tip{position:absolute;left:0;top:0;width:300px;opacity:0;transition:opacity .16s ease;visibility:hidden}
 .x-tip.on{opacity:1;visibility:visible}
-.x-tip-in{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:10px 6px 13px 15px;border-radius:12px;background:#fff;color:#230e2e;box-shadow:0 1px 3px rgba(35,14,46,.2),0 14px 34px -10px rgba(35,14,46,.5);font-size:14.5px;line-height:1.35;pointer-events:auto}
-.x-tip-in b{font-size:12px;color:#6b5f76;align-self:center}.x-tip-in span{grid-column:1/3;padding-right:9px;text-wrap:pretty}
-.x-tip-in .x-x{grid-area:1/2;width:32px;height:32px;margin:-5px 0 -3px;color:#6b5f76}.x-tip-in .x-x::before{content:"";position:absolute;inset:-6px}
+.x-tip-in{position:relative;padding:14px 16px 14px 18px;border-radius:12px;background:#fff;color:#230e2e;box-shadow:0 1px 3px rgba(35,14,46,.2),0 14px 34px -10px rgba(35,14,46,.5);pointer-events:auto;-webkit-user-select:none;user-select:none}
+.x-tip.on .x-tip-in{pointer-events:auto}.x-tip-in:focus{outline:none}
+.x-tip-in header{display:flex;align-items:center;justify-content:space-between;height:24px}.x-tip-in.last header{display:none}
+.x-n{font-size:12.5px;font-weight:600;color:#6b5f76}
+.x-tip-in .x-x{color:#6b5f76;margin:-10px -10px -10px 0}
+.x-tip-in h2{font-size:16px;line-height:1.35;font-weight:650;margin-top:4px}.x-tip-in.last h2{margin-top:0}
+.x-tip-in p{font-size:14.5px;line-height:1.45;margin-top:3px;text-wrap:pretty}
+.x-tip-in .x-row{justify-content:flex-end;gap:8px;margin-top:12px}
+.x-gb,.x-gn{height:44px;min-width:76px;padding:0 16px;border-radius:10px;font-size:14.5px;font-weight:600;touch-action:manipulation}
+.x-gb{color:#230e2e;box-shadow:inset 0 0 0 1.5px #d9cee2}.x-gn{background:#230e2e;color:#fffaf6}
+.x-guide .x-tip-in :focus-visible{outline-color:#7238e1}
+@media (hover:hover) and (pointer:fine){.x-gb:hover{background:#f6f1fb}.x-gn:hover{background:#3a2149}.x-tip-in .x-x:hover{background:#f6f1fb}}
 .x-tail{position:absolute;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px;display:none}
-.x-tip[data-tail=l] .x-tail{display:block;left:-5px;top:calc(50% - 6px)}.x-tip[data-tail=r] .x-tail{display:block;right:-5px;top:calc(50% - 6px)}
-.x-tip[data-tail=t] .x-tail{display:block;top:-5px;left:calc(50% - 6px)}.x-tip[data-tail=b] .x-tail{display:block;bottom:-5px;left:calc(50% - 6px)}
+.x-tip[data-tail=l] .x-tail{display:block;left:-5px;top:var(--tail)}.x-tip[data-tail=r] .x-tail{display:block;right:-5px;top:var(--tail)}
+.x-tip[data-tail=t] .x-tail{display:block;top:-5px;left:var(--tail)}.x-tip[data-tail=b] .x-tail{display:block;bottom:-5px;left:var(--tail)}
+@container x (max-width:759px){.x-tip{width:calc(100% - 16px)}.x-tip-in{padding:10px 14px 12px 16px}.x-tip-in.last{padding-top:13px}.x-tip-in h2{margin-top:1px}.x-tip-in p{margin-top:2px}.x-tip-in .x-row{margin-top:9px}.x-gb,.x-gn{flex:1}}
 
 /* build notes */
 .x-notes{z-index:85}
@@ -572,7 +581,6 @@ button:active{transform:scale(.97)}
   .x-ln{min-height:44px;padding-top:11px}.x-src::before{inset:-13px}.x-tabs button{height:44px}.x-days{padding:2px 4px 14px}.x-ln{grid-template-columns:56px minmax(0,1fr) auto}
   .x-evt{height:44px;margin-top:-2px}.x-add,.x-added{height:40px;min-width:80px}
   .x-paper footer{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}.x-paper footer .x-row{gap:6px}.x-paper footer .x-soft{text-align:left}.x-paper footer .x-go{flex:1}.x-paper footer .x-row button{padding:0 12px;font-size:14px}
-  .x-tip{display:none}
   .x-back{right:10px;top:58px}
 }
 @container x (max-width:470px) and (max-height:420px){
@@ -586,11 +594,6 @@ button:active{transform:scale(.97)}
 @media (max-width:759px){
   .x-strip{margin-right:0;gap:0}.x-strip .x-t,.proto button[data-act=restart]{padding:0 3.5px;font-size:11.5px;letter-spacing:-.01em}.proto button[data-act=restart]{margin-right:-4px}
   .proto{padding:0 9px}.proto>span:first-child{font-size:0;height:28px;overflow:hidden}.proto>span:first-child::before{content:"Mock data";font-size:11.5px;white-space:nowrap}
-  .proto.x-guiding>*{visibility:hidden}
-  .proto.x-guiding .x-line{visibility:visible;position:absolute;inset:0;display:block;background:#230e2e;color:#fffaf6}
-  .x-line>*{font:13px/28px var(--sys)}
-  .x-line{white-space:nowrap}.x-line b{margin:0 9px 0 14px;opacity:.72;font-size:12px}.x-line span{font-weight:500}
-  .x-line .x-x{position:absolute;right:0;top:-8px;width:44px;height:36px;margin:0;display:grid;place-items:center;padding-top:8px;color:#fffaf6}
 }
 
 @media (max-width:379px){.proto.x-many>span:first-child{display:none}}@media (max-width:345px){.x-strip .x-t,.proto button[data-act=restart]{padding:0 2px;font-size:11px;letter-spacing:-.03em}}
@@ -643,6 +646,7 @@ const X = (() => {
   let F = {};                       // the wall's own facts and helpers, handed over once with X.use({...})
   const rooms = new Map();          // what is open now, oldest first
   let now = null;                   // the last state seen
+  const mem = {};                   // how a room was left, for the browser's own Forward
   /* the wall's pictures as short addresses, made and decoded once while nothing else happens: a room opens without waiting for them */
   const urls = {}, held = [];
   const src = n => { if (!urls[n]) { try { const [head, body] = F.IMG[n].split(","), t = atob(body), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); urls[n] = URL.createObjectURL(new Blob([a], { type: head.slice(5).split(";")[0] })); } catch (e) { urls[n] = F.IMG[n]; } } return urls[n]; };
@@ -694,6 +698,7 @@ const X = (() => {
       rooms.set(name, r);
       if (o.back !== false) { r.back = document.activeElement; }
     } else if (r.again) { r.again = false; rooms.delete(name); rooms.set(name, r); }
+    F.steps && F.steps();
     r.on = on || r.on || {}; if (r.fresh) r.el.classList.toggle("x-now", !!r.on.now || byKey || calmly());
     r.press = (n, a, b, e) => { if (n === "close") return shut(name); if (r.own && r.own[n]) return r.own[n](a, b, e); r.on.act && r.on.act(n, a, e); };
     if (r.fresh) { r.el.offsetWidth; }
@@ -703,6 +708,7 @@ const X = (() => {
   function shut(name, o = {}) {
     const r = rooms.get(name); if (!r || r.leaving) return false; if (byKey) o = { ...o, now: true }; r.el.classList.toggle("x-now", !!o.now || calmly());
     const b = r.el.contains(document.activeElement) || r.o.modal ? r.back : null;
+    mem[name] = { tab: r.tab, others: r.others, out: r.out, top: (q(r.el, ".x-scroll") || {}).scrollTop }; F.steps && F.steps();
     r.bye && r.bye(o); r.el.classList.remove("x-in"); r.el.classList.add("x-out"); r.fresh = true;
     r.leaving = setTimeout(() => { r.el.remove(); if (rooms.get(name) === r) rooms.delete(name); }, o.now || calmly() ? 0 : r.o.exit || 200);
     if (b && b.isConnected && b.focus) b.focus({ preventScroll: true });
@@ -710,12 +716,17 @@ const X = (() => {
     return true;
   }
   const is = name => { const r = rooms.get(name); return !!r && !r.leaving; };
+  /* for the browser's own Back and Forward: what the user can close, a room as it was left, and a change that is not to slide */
+  const up = s => ["panel", "notes", "sheet", "guide"].filter(is).concat(is("deadline") && deadline.live(s) ? "deadline" : []);
+  const reach = name => { const c = rooms.has(name) && q(rooms.get(name).el, ".x-card"); return c ? [c.offsetLeft, c.offsetLeft + c.offsetWidth] : [0, 0]; }, waits = () => is("guide") && rooms.get("guide").waits();
+  function again(name) { const r = rooms.get(name), m = mem[name]; if (!is(name) || !m) return; r.others = m.others; if (m.tab) r.tab = m.tab; if (m.out) r.out = calendar(now).out; r.draw(now); const c = q(r.el, ".x-scroll"); if (c) c.scrollTop = m.top; }
+  const quick = (on, f) => { byKey = on; try { f(); } finally { byKey = false; } };
   /* Escape closes the room on top, one at a time, before the wall hears it. In a room that covers the wall, Tab stays inside. */
   addEventListener("keydown", e => {
     const top = [...rooms.values()].filter(r => !r.leaving && r.o.esc !== false).sort((a, b) => (a.o.level || 0) - (b.o.level || 0)).pop(); if (!top) return;
     if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); if (top.esc && top.esc()) return; shut(top.name, { now: true }); return; }
     if (e.key !== "Tab" || !(typeof top.o.modal === "function" ? top.o.modal(top) : top.o.modal)) return;
-    const f = [...top.el.querySelectorAll('button:not([disabled]),textarea,a[href],[tabindex="0"]')].filter(seen); if (!f.length) return;
+    const g = is("guide") && rooms.get("guide").el, f = [...document.querySelectorAll('button:not([disabled]),textarea,a[href],[tabindex="0"]')].filter(e => (top.el.contains(e) || g && g.contains(e)) && seen(e)); if (!f.length) return;   // the walk through's note stands over the sheet: Tab reaches both
     const i = f.indexOf(document.activeElement);
     if (e.shiftKey ? i <= 0 : i === f.length - 1 || i < 0) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
   }, true);
@@ -750,67 +761,86 @@ const X = (() => {
   }
 
   /* =====================================================================
-     GUIDE. Points at the one thing to press and says one line about it.
-     The step is read from the trip, so it can never be out of step, and it never presses anything itself.
-     Laptop: a note beside the control, on empty ground. Phone: the line stands in the strip, so it covers nothing.
+     GUIDE. "Walk me through": three first steps, then it stops. One white note with Back, Next and an X; the control it talks about has a ring.
+     Next presses the ringed button itself. Back is the page's own Undo. The step is read from the trip, so the note follows whatever was pressed.
+     The note stands where it covers no ringed control, no question and no price: beside the control, else at the other end of the screen.
      ===================================================================== */
-  const STEPS = 10;
-  function guideStep(s) {
-    const g = (n, act, say) => ({ n, act, say });
-    if (s.open === "doc" && s.doc === "preview") return g(8, "doc-add", "Only this box is added. Your words stay.");
-    if (s.open === "doc" && s.doc === "in") return g(8, "close", "It is in. Back to the pictures.");
-    if (s.open) return g(0, "close", "This is the tab itself. One press goes back.");
-    if (s.step === "wall") return s.quiet ? g(1, "ask", "You said not now. Ask Ace brings it back.") : s.asking ? g(1, "yes", "One yes lets Ace read the 12 trip tabs.") : g(1, "", "");
-    if (s.step === "reading" || s.step === "strip") return g(1, "", "Watch the tabs fall into date order.");
-    if (s.ask) return g(2, "", "Ace got it wrong? Your answer wins.");
-    if (s.step === "clash") return g(2, "fix", F.gap(s) < 0 ? "The gap is a paid night nobody sleeps in." : "The gap is a night with no bed.");
-    if (s.step === "fits") return g(3, "compare", s.fixed ? "The gap closed. About £119 came off." : "The gap closed by itself.");
-    if (s.step === "hotels") return g(4, "stay", best(s) ? "Ace picks one and says why. You decide." : "Same nights, same rows. You decide.");
-    if (s.step === "stay") return g(5, "trains", "The other two wait on the picture.");
-    if (s.step === "rail") return g(6, "tickets", "The grey part buys you nothing.");
-    if (s.doc !== "in") return g(7, "doc-show", "You see it before it goes into your Doc.");
-    if (!s.sheetSeen) return g(9, "sheet", "One sheet to take along, day by day.");
-    if (!s.today) return g(10, "jump", "One date is still to come. Jump to it.");
-    if (deadline.live(s)) return g(10, "dl-view", "Said once, on the picture it is about.");
-    return g(11, "", "That is all of it. Restart plays it again.");
+  function guideStep(s, r) {
+    const g = (n, act, title, text) => ({ n, act, title, text }), lab = act => { const e = findAct(act); return e ? `Press "${e.getAttribute("aria-label") && !e.textContent.trim() ? e.getAttribute("aria-label") : e.textContent.trim()}"` : ""; };
+    const only = (n, title, text) => g(n, "close", title, `${text} ${lab("close")} to go on.`);      // a tab with no step on it: how to get back
+    if (s.step === "wall") {
+      if (s.open && (s.quiet || !findAct("yes"))) return only(1, "Open tabs", "This is one of the 14 open tabs.");
+      if (s.quiet) return g(1, "ask", "Open tabs", 'Ace will not ask again by itself. Press "Ask Ace" to see its question.');
+      return g(1, s.asking ? "yes" : "", "Open tabs", `This browser has 14 tabs open. Ace sees that 12 are about one trip. ${lab("yes")}.`);
+    }
+    if (s.step === "reading" || s.step === "strip") return g(1, "", "", "");                          // Ace reads: the page says so itself, the note waits
+    if (s.step === "clash") {
+      const c = F.claim(s), t = "A problem with the dates";
+      if (s.ask) return g(2, "ask-no", t, `Ace asks what it got wrong. Press the answer that is true, or press "Cancel" to go back.`);
+      if (!findAct("fix")) return s.open ? only(2, t, "This is one of the 14 open tabs.") : g(2, "", "", "");
+      return g(2, "fix", t, `The hotel starts on ${c.room}, but the flight lands on ${c.to}. ${lab("fix")}.`);
+    }
+    if (s.step === "fits") {
+      /* dates that fit from the start have nothing to fix: then this is the second step, not the third */
+      const h = hotel(s), d = s.diff || 0, rate = F.HOTEL[h].rate, day = F.long(inDay(s, h)), own = (s.said || {})["dates:" + h], pick = s.open === "flights" && F.notDay(s), n = r.n === 1 || r.two ? 2 : 3; r.two = n === 2;
+      const [t, say] = own ? [own[0] === "landing" ? "The landing day" : "Dates settled", F.youSaid("dates:" + h, s)] : s.ci && s.ci[h] && d ? ["Dates fixed", `The hotel now starts on ${day}. ${d > 0 ? `This saves about ${F.gbp(rate * d)}.` : `This costs about ${F.gbp(-rate * d)} more.`}`] : ["The dates fit", `The hotel starts on ${day}, the day the flight lands.`];
+      if (pick) return g(n, "close", t, `You said the landing day is wrong. Pick the right day on this page, or press "${findAct("close") ? findAct("close").textContent.trim() : "Back to the pictures"}".`);
+      if (!findAct("compare")) return s.open ? only(n, t, say) : is("panel") ? g(n, "panel-x", t, `${say} Close Ask Ace to go on.`) : g(n, "", "", "");
+      return g(n, "compare", t, `${say} ${lab("compare")}.`);
+    }
+    const left = !s.stay ? "The hotel and the trains are still open. " : !s.rail ? "The trains are still open. " : "", ask = is("panel") ? "" : ", or ask Ace", bk = s.open && findAct("close");
+    return g(4, "", "The rest is yours", left + (s.open ? bk ? `Press "${bk.textContent.trim()}" to see the trip${ask}.` : "Ask Ace about the trip." : `Press any picture to look inside${ask}.`));
   }
-  const findAct = act => { const sel = `[data-act="${act}"],[data-x="${act}"],[data-x^="${act}:"]`; const a = [...document.querySelectorAll(sel)].filter(e => seen(e) && !e.closest(".out,.x-guide,.x-notes"));
-    const p = act === "stay" && now ? best(now) || "kizuna" : null; return (p && a.find(e => e.dataset.arg === p || e.dataset.x === "stay:" + p)) || a.find(e => e.closest(".x-panel")) || a[0]; };
+  const findAct = act => { if (act === "panel-x") return document.querySelector(".x-panel:not(.x-out) .x-x"); const a = [...document.querySelectorAll(`[data-act="${act}"],[data-x="${act}"]${act === "close" ? ',[data-x="close-tab"]' : ""}`)].filter(e => seen(e) && !e.closest(".out,.x-out,.x-guide,.x-notes") && !(act === "close" && (e.id === "wall" || e.dataset.x === "close")));
+    return a.find(e => e.closest(".x-panel")) || a.find(e => e.closest(".t.bar")) || a[0]; };
   function guide(s, place, on) {
-    const st = on && on.strip, r = room("guide", place, on, { exit: 140, level: -1, html: `<div class="x-ring"></div><div class="x-tip"><span class="x-tail"></span><div class="x-tip-in"></div></div>` });
-    const ring = q(r.el, ".x-ring"), tip = q(r.el, ".x-tip"), inn = q(tip, ".x-tip-in"); let line = st && q(st, ".x-line"), key = "", raf = 0, from = 0, still = 0, was = "";
-    if (st && !line) { line = document.createElement("div"); line.className = "x-line"; st.append(line); line.addEventListener("click", e => { if (e.target.closest("[data-x]")) shut("guide"); }); }
+    const r = room("guide", place, on, { exit: 140, level: -1, html: `<div class="x-ring"></div><div class="x-tip"><span class="x-tail"></span><div class="x-tip-in" role="dialog" tabindex="-1" aria-labelledby="x-gt" aria-describedby="x-gs"></div></div>` });
+    const ring = q(r.el, ".x-ring"), tip = q(r.el, ".x-tip"), inn = q(tip, ".x-tip-in"), gone = () => { ring.classList.remove("on"); tip.classList.remove("on"); r.stood = ""; };
+    let key = "", told = "", raf = 0, from = 0, still = 0, was = "";
+    const line = document.createRange(), box = (e, p = 0) => { let b = e.getBoundingClientRect(); if (e.matches(".money,.say,.h1,.h2,.sub,h1")) { line.selectNodeContents(e); b = line.getBoundingClientRect(); } const m = r.el.getBoundingClientRect(); return [b.left - m.left - p, b.top - m.top - p, b.right - m.left + p, b.bottom - m.top + p]; };
+    const all = sel => [...document.querySelectorAll(sel)].filter(e => seen(e) && !e.closest(".x-guide,.out,.off,.x-out")), over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    /* a room that lies over the control (Build notes on a phone) has the screen to itself: the note waits until it is gone */
+    const bare = t => { const b = t.getBoundingClientRect(), e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!e && (t.contains(e) || r.el.contains(e)); };
+    r.waits = () => { const v = guideStep(now, r), t = v.act && findAct(v.act); return !!t && !bare(t); };
+    /* on the flight's tab and a hotel's tab the note speaks of what the page itself says: the day and the landing, the price and the check-in */
+    const about = () => !now.open || r.el.offsetWidth < 760 ? [] : all(now.open === "flights" ? ".t.page .dep button,.t.page .fl .rows>div:nth-child(-n+2)" : F.HOTEL[now.open] ? ".t.page .boxed,.t.page .rows>div:first-child" : ".none").map(e => [...box(e, 2), 1e6]);
     const place1 = () => {
-      const me = r.el.getBoundingClientRect(), small = me.width < 760, v = guideStep(now), t = v.act ? findAct(v.act) : null, b = t && t.getBoundingClientRect();
-      st && st.classList.toggle("x-guiding", small);
-      if (!b) { ring.classList.remove("on"); } else {
-        const p = 5, box = [b.left - me.left - p, b.top - me.top - p, b.width + 2 * p, b.height + 2 * p].map(n => Math.round(n)), k = box.join();
-        still = k === was ? still + 1 : 0; was = k; if (still < 9) { ring.classList.remove("on"); tip.classList.remove("on"); return false; } ring.style.cssText = `width:${box[2]}px;height:${box[3]}px;transform:translate(${box[0]}px,${box[1]}px)`; ring.classList.add("on"); }
-      const show = !small && !!v.say && (!!b || v.n > STEPS); tip.classList.toggle("on", show); if (!show) return !v.act || !!b;
-      /* where the note covers the fewest words: beside the control, beside its bar, under it, over it */
-      const w = tip.offsetWidth, h = tip.offsetHeight, W = me.width, H = me.height - (st ? st.offsetHeight : 0), G = 16;
-      let at = [24, H - h - 24, ""];
-      if (b) {
-        const c = t.closest(".t.bar,.x-card,.x-dl"), cb = c && c.getBoundingClientRect(), y = b.top - me.top + b.height / 2 - h / 2, mid = b.left - me.left + b.width / 2 - w / 2;
-        const words = [...document.querySelectorAll(".t:not(.off) .face:not(.out) button,.t:not(.off) .say,.t:not(.off) .hf,.rl,.hop,.x-card,.t .h1,.t .money,.chrome")].filter(e => seen(e) && !e.closest(".x-guide")).map(e => e.getBoundingClientRect());
-        const tries = [[b.right - me.left + G, y, "l"], ...(cb ? [[cb.right - me.left + G, y, "l"]] : []), [mid, b.bottom - me.top + G, "t"], [mid, b.top - me.top - h - G, "b"], [b.left - me.left - w - G, y, "r"], ...(cb ? [[cb.left - me.left - w - G, y, ""]] : [])];
-        let least = 1e9;
-        for (const [x, yy, tail] of tries) {
-          if (x < 8 || yy < 60 || x + w > W - 8 || yy + h > H - 4) continue;
-          const over = words.reduce((n, o) => n + Math.max(0, Math.min(x + w, o.right - me.left) - Math.max(x, o.left - me.left)) * Math.max(0, Math.min(yy + h, o.bottom - me.top) - Math.max(yy, o.top - me.top)), 0);
-          if (over < least - 1) { least = over; at = [x, yy, tail]; }
-        }
+      const v = guideStep(now, r), last = v.n === 4, t = v.act ? findAct(v.act) : null; if (!v.title || !last && !t || t && !bare(t)) { gone(); still = 0; return !v.title; }
+      const W = r.el.offsetWidth, small = W < 760, foot = box(q(document, ".proto"))[1], G = small ? 8 : 16, b = t && box(t, 5).map(Math.round);
+      const must = [...(b ? [[...b, 1e9]] : []), ...all((last && small ? ".t.bar .go," : ".t.bar,") + (v.act === "panel-x" ? "" : ".x-panel .x-open,") + ".x-notes .x-card,.chrome").map(e => [...box(e), 1e8]), ...all(small && is("panel") ? ".x-dl" : ".t .money,.hop:has(.cnt),.x-dl").map(e => [...box(e, 2), e.closest(".loss,.hop") ? 1e7 : 1e6]), ...about()], k = [b, must.map(x => x.map(Math.round)), v.text].join(); still = k === was ? still + 1 : 0; was = k; if (still < 9) { if (told !== key || !still) gone(); return false; }
+      if (r.stood === k && told === key) return true; r.stood = k;
+      if (told !== key) { r.n = v.n; put(inn, `<header><span class="x-n" aria-hidden="true">${last ? "" : `Step ${v.n} of 3`}</span>${last ? "" : btn("close", CROSS, "x-x", 'aria-label="Close the walk through"')}</header><h2 id="x-gt">${last ? "" : `<span class="x-sr">Step ${v.n} of 3. </span>`}${v.title}</h2><p id="x-gs">${v.text}</p><div class="x-row">${last ? btn("close", "Got it", "x-gn") : (v.n > 1 ? btn("back", "Back", "x-gb") : "") + btn("next", "Next", "x-gn")}</div>`); inn.classList.toggle("last", last); }
+      if (b) ring.style.cssText = `width:${b[2] - b[0]}px;height:${b[3] - b[1]}px;transform:translate(${b[0]}px,${b[1]}px)`; ring.classList.toggle("on", !!b);
+      const w = tip.offsetWidth, h = tip.offsetHeight, top = 60, end = foot - h - 8, own = about().length > 0, words = all(".t .face button,.t .say,.t .h1,.t .h2,.t .sub,.t .lab,.rl,.hop" + (own ? ",.t.page h1,.t.page .rows span" : "")).map(e => box(e)), cost = (x, y) => { const a = [x, y, x + w, y + h]; return [...must, ...calm].reduce((n, o) => n + over(a, o) * o[4], 0) + words.reduce((n, o) => n + over(a, o), 0); };
+      /* the last note over the three hotels: at the edge, as low as it stands on no button and no words, and off Ace's pick, so that it is not read as a word about that hotel */
+      const free = last && !small && now.step === "hotels" && !now.open && !is("panel") && !is("notes"), calm = !free ? [] : [...all(".t .face button,.t .hb,.t .chip,.t .pick").map(e => [...box(e, 4), 20]), ...all(".t .pick").map(e => [...box(e.closest(".t")), 2])];
+      let at = [G, end, ""], least = 1e15; const see = (x, y, tail, more = 0) => { if (x < 8 || x + w > W - 8 || y < top || y > end) return; const c = cost(x, y) + more; if (c < least - 1) { least = c; at = [x, y, tail]; } }, fit = y => Math.max(top, Math.min(end, y));
+      if (small) { see(8, end, ""); if (least >= 1e6) { least = 1e15; see(8, top, ""); } if (least >= 1e6) for (let y = top; y < end; y++) see(8, y, "", (y - top) * 40); }
+      else {
+        const c = t && t.closest(".t.bar,.x-card"), cb = c ? box(c) : b, ref = b || (all(".t.bar")[0] ? box(all(".t.bar")[0]) : [W - 24, end, W - 24, end]);
+        if (b) { const y = fit((b[1] + b[3]) / 2 - h / 2), mid = Math.max(8, Math.min(W - w - 8, (b[0] + b[2]) / 2 - w / 2)); see(b[2] + G, y, "l"); see(cb[2] + G, y, "l"); see(mid, cb[3] + G, "t"); see(mid, cb[1] - h - G, "b"); see(cb[0] - w - G, y, "r"); if (least >= 1e6) for (let i = 30; i <= w - 30; i += 12) { see(Math.round((b[0] + b[2]) / 2) - i, cb[1] - h - G, "b"); see(Math.round((b[0] + b[2]) / 2) - i, cb[3] + G, "t"); } } else { see(W - w - 8, end, ""); see(8, end, ""); if (free) for (let y = end; y >= top; y -= 2) { see(W - w - 8, y, "", end - y); see(8, y, "", end - y + 40); } }
+        if (least >= 1e6 || own && least > 0) for (let y = top; y <= end; y += 10) for (let x = 8; x + w <= W - 8; x += 12) see(x, y, "", (Math.abs(x + w / 2 - (ref[0] + ref[2]) / 2) + Math.abs(y + h / 2 - (ref[1] + ref[3]) / 2)) * (own ? 4 : 12));
       }
-      tip.style.transform = `translate(${Math.round(at[0])}px,${Math.round(at[1])}px)`; tip.dataset.tail = at[2]; return true;
+      const [x, y, tail] = at.map((n, i) => i < 2 ? Math.round(n) : n); r.at = [x, y, x + w, y + h];
+      if (b && tail) tip.style.setProperty("--tail", (tail === "l" || tail === "r" ? Math.max(16, Math.min(h - 28, (b[1] + b[3]) / 2 - y - 6)) : Math.max(16, Math.min(w - 28, (b[0] + b[2]) / 2 - x - 6))) + "px");
+      tip.style.transform = `translate(${x}px,${y}px)`; tip.dataset.tail = tail; tip.classList.add("on");
+      /* a new step: the keyboard comes to the note, and that is what reads it out, once */
+      if (told !== key) { told = key; if (inn === document.activeElement) inn.blur(); inn.focus({ preventScroll: true }); }
+      return true;
     };
-    /* the wall moves first; the ring comes when its control has stood still for a moment, then stops looking */
+    /* the page moves first; the note comes when its control and everything it must not cover have stood still for a moment, then it stops looking */
     const follow = () => { if (!is("guide")) { raf = 0; return; } const t = performance.now() - from, ok = place1(); raf = (ok && t > 500) || t > 12000 ? 0 : requestAnimationFrame(follow); };
-    r.follow = () => { from = performance.now(); still = 0; if (!raf) raf = requestAnimationFrame(follow); };
-    r.draw = x => { now = x; const v = guideStep(x), n = v.n > STEPS ? "Done" : v.n ? `${v.n} of ${STEPS}` : "", html = `<b class="num">${n}</b><span>${v.say}</span>${btn("close", CROSS, "x-x", 'aria-label="Leave the walk through"')}`;
-      const k = v.n + v.act + v.say; if (k !== key) { key = k; put(inn, html); line && put(line, html); say(`${n}. ${v.say}`); ring.classList.remove("on"); tip.classList.remove("on"); }
-      r.follow(); };
-    r.bye = () => { cancelAnimationFrame(raf); raf = 0; if (st) { st.classList.remove("x-guiding"); line && line.remove(); } removeEventListener("resize", r.re); };
-    if (r.fresh) { r.re = () => r.follow(); addEventListener("resize", r.re); }
+    r.follow = () => { from = performance.now(); if (!raf) raf = requestAnimationFrame(follow); };
+    r.draw = x => { now = x; const v = guideStep(x, r), k = [v.n, v.act, v.title, v.text].join("|"); if (x.step === "wall" || x.step === "clash") r.two = false; if (v.n === 1) r.n = 1; if (x.step === "clash") r.n = 2; if (!v.title) told = ""; if (k !== key) { key = k; r.stood = ""; if (told !== k) { still = 0; was = ""; gone(); } } r.last = v.n === 4; r.follow(); };
+    r.own = { back: () => { r.deaf = [performance.now() + 400, r.at]; r.on.act("walk-back", r.n); }, next: (a, b, e) => { const v = guideStep(now, r), t = v.act && findAct(v.act); if (!t || !tip.classList.contains("on")) return; r.deaf = [performance.now() + 400, r.at]; t.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, detail: e.detail })); } };
+    if (r.bye) r.bye();
+    r.re = () => r.follow(); addEventListener("resize", r.re);
+    /* the page under the note was moved: the note goes elsewhere only if it now lies on what it speaks of */
+    let sc = 0; r.sc = e => { if (!e.target.closest || !e.target.closest(".t.page")) return; clearTimeout(sc); sc = setTimeout(() => { if (is("guide") && r.at && tip.classList.contains("on") && about().some(o => over(o, r.at))) r.follow(); }, 160); }; addEventListener("scroll", r.sc, true);
+    /* the second press of a double press does not fall through to what lay under the note. The last note goes at any press on the page */
+    r.any = e => { if (r.el.contains(e.target)) return; if (r.deaf && performance.now() < r.deaf[0] && e.detail && over(r.deaf[1], [e.clientX, e.clientY, e.clientX + 1, e.clientY + 1])) { e.stopImmediatePropagation(); e.preventDefault(); return; } if (r.last && !e.target.closest('[data-x="guide"]')) shut("guide"); };
+    addEventListener("click", r.any, true);
+    r.bye = () => { cancelAnimationFrame(raf); raf = 0; clearTimeout(sc); removeEventListener("resize", r.re); removeEventListener("scroll", r.sc, true); removeEventListener("click", r.any, true); };
     r.draw(s); enter(r); return { el: r.el, close: () => shut("guide") };
   }
   let mouth = null;
@@ -848,7 +878,7 @@ const X = (() => {
     r.draw(s); enter(r); return { el: r.el, close: () => shut("notes") };
   }
   /* ---------- what is recorded: kinds, counts and bands. Never a word from a page, a price, a place or a name ---------- */
-  const anew = () => { LOG.length = 0; before = null; };
+  const anew = () => { LOG.length = 0; before = null; for (const k in mem) delete mem[k]; };
   const LOG = [], T0 = performance.now(); let before = null;
   const rec = (n, p = {}) => { F.heard && F.heard(n, p); LOG.push({ n, t: Math.round((performance.now() - T0) / 1000), p: Object.entries(p).map(([k, v]) => k + " " + v).join(", ") }); const r = rooms.get("notes"); if (r && !r.leaving && r.tab === "rec") r.draw(now); };
   function record(s) {
@@ -1080,7 +1110,7 @@ const X = (() => {
     enter(r); return { el: r.el, close: () => shut("kept") };
   }
 
-  return { use, sync, is, shut, strip, guide, notes, record, deadline, sheet, events, ics, calendar, days, text, panel, keep, kept, openThing, LOG, anew };
+  return { use, sync, is, shut, up, reach, waits, again, quick, strip, guide, notes, record, deadline, sheet, events, ics, calendar, days, text, panel, keep, kept, openThing, LOG, anew };
 })();
 
 "use strict";
@@ -1590,7 +1620,9 @@ function redoc(pi) {
   if (was.join("|") !== L.join("|")) ul.innerHTML = L.map(l => `<li${was.includes(l) ? "" : ' class="lit"'}>${l}</li>`).join("");
 }
 let parked = [], cover = null, above = [], parkT = 0, aboveT = 0, held = false; /* held: the keyboard was on Ace, and waits there while it reads */
+let stand = null, flat = false; /* after Back and Forward: where the open page stands, and that nothing moves */
 function render(o = {}) {
+  if (flat) o = { ...o, now: true };
   clearTimeout(parkT); unpark(); room(); lend(); layout();
   const st = S.step, lead = LEAD[st] || [], pg = items.page, pi = pg.el.firstChild, was = pg.open, ways = !phone ? "" : st === "trip" && (lineWas === "rail" || was === "doc") && !S.open ? "y" : lineWas === "trip" && st === "rail" || S.open === "doc" && was !== "doc" ? "x" : "";
   if (S.open) {
@@ -1602,6 +1634,7 @@ function render(o = {}) {
     }
     if (S.open === "flights") refill(); if (S.open === "doc") redoc(pi);
     if (into()) { const a = pi.querySelector(".adds"), top = a.getBoundingClientRect().top - pi.getBoundingClientRect().top + pi.scrollTop; pi.scrollTop = Math.max(top - (phone ? 74 : 96), top + a.offsetHeight - (L.bar.y - 20)); }
+    if (stand !== null) pi.scrollTop = stand;
     parked = flyers(pi).map(e => e.dataset.fly);
     slots(pi).forEach((r, i) => { const id = parked[i]; L[id] = { ...L[id], ...r, a: 0, b: 1, p: 0, c: 1, z: 55, o: 1, into: into(), fly: true }; });
     if (into()) { Object.assign(L.lost, L.flights, { o: 0, z: 4, fly: false }); items.lost.mute = true; }
@@ -1628,7 +1661,7 @@ function render(o = {}) {
   const P = L.page;
   if (S.open) {
     pg.el.classList.remove("hide"); pg.el.inert = false; pg.el.style.zIndex = 50; pg.to({ x: 0, y: 0, w: W, h: H, o: 1 }, { now: o.now, resp: .46 }); requestAnimationFrame(() => S.open && pg.el.classList.add("show"));
-  } else if (was) { pg.el.classList.remove("show"); pg.el.classList.add("hide"); pg.el.inert = true; pg.open = null; pg.to({ x: P.x, y: P.y, w: P.w, h: P.h, o: 0 }, { resp: .46 }); }
+  } else if (was) { pg.el.classList.remove("show"); pg.el.classList.add("hide"); pg.el.inert = true; pg.open = null; pg.to({ x: P.x, y: P.y, w: P.w, h: P.h, o: 0 }, { now: o.now, resp: .46 }); }
   line(o.hold);
   /* Ace */
   const bar = items.bar, bf = barFace(), B = L.bar, had = bar.el.contains(document.activeElement);
@@ -1712,12 +1745,50 @@ function tearApart() {
   }
   S.step = "clash"; render({ resp: .54, tear: true });
 }
-/* the browser's own Back, and a swipe back, go from an open tab to the pictures, as anywhere. Forward opens it again */
-let deep = false, home = 0;
-function trail() { try { if (S.open && !deep) { history.pushState({ tab: S.open }, ""); deep = true; } else if (S.open && history.state && !home && history.state.tab !== S.open) history.replaceState({ tab: S.open }, ""); else if (!S.open && deep) { deep = false; home++; history.back(); } } catch (e) { } }
-addEventListener("popstate", e => { if (home) { home--; return; } const to = e.state && e.state.tab;
-  if (deep) { deep = false; if (phone && X.is("panel") && S.open) { X.shut("panel", { now: true }); return trail(); } if (S.open) ACT.close(); }
-  else if (TAB[to] && !S.open) { deep = true; ACT.open(to); } });
+/* the browser's own Back, and a swipe back, close what was opened last, one step for each thing: a tab, Ask Ace, Build notes, the trip sheet, the walk through, the last free day. Forward opens it again, as it was.
+   What lies over something else goes before it, whichever was opened first: the user closes what they see.
+   ups: what is open, the one that goes last first. deep: how many steps the browser holds for it. home: a step back of our own is under way. from: what each was opened by, and where the pages under it stood. left: where a tab was left */
+let ups = [], deep = 0, home = 0, due = false, by = null, wasPreview = false; const from = {}, left = {};
+const isTab = n => n.startsWith("tab:"), depth = s => !s ? 0 : s.way ? s.way.length : s.tab ? 1 : 0, stood = () => [...document.querySelectorAll(".pgi,.x-scroll")].map(el => [el, el.scrollTop]);
+addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-x],[data-act]"); if (b) by = { b, sel: b.dataset.x ? `[data-x="${b.dataset.x}"]` : `[data-act="${b.dataset.act}"]` + (b.dataset.arg ? `[data-arg="${b.dataset.arg}"]` : ""), keys: e.detail === 0, open: S.open, at: stood() }; }, true);
+/* one lies over the other when it is higher and reaches across it. Side by side, as on a laptop, neither does. The walk through's note waits under what hides its button */
+const HIGH = { panel: 1, sheet: 2, notes: 3 }, reach = n => { const i = isTab(n) ? items.page.t : n === "deadline" ? items[slot()].t : 0; return i ? [i.x, i.x + i.w] : X.reach(n); };
+const covers = (a, b) => { if (b === "guide") return !!HIGH[a] && X.waits(); if (a === "guide" || !((HIGH[a] || 0) > (HIGH[b] || 0))) return false; const p = reach(a), q = reach(b); return Math.min(p[1], q[1]) - Math.max(p[0], q[0]) > 1; };
+const order = l => { const rest = [...l], out = []; while (rest.length) out.push(...rest.splice(Math.max(0, rest.findIndex(n => !rest.some(m => m !== n && covers(n, m)))), 1)); return out; };
+function trail() { if (!due) { due = true; queueMicrotask(steps); } } /* one press may close one thing and open another: they are counted together */
+function steps() {
+  due = false; const was = ups, now = [...(S.open ? ["tab:" + S.open] : []), ...X.up(S)];
+  ups = was.filter(n => now.includes(n) || n === "deadline" && X.deadline.live({ ...S, open: null }));
+  for (const n of now) if (!ups.includes(n)) { ups.push(n); if (by) from[n] = { ...by, at: by.at.map(([el, y]) => [el, y, el.scrollTop]) }; }
+  ups = order(ups);
+  if (S.open) wasPreview = S.doc === "preview"; else for (const n of was) if (isTab(n)) left[n] = items.page.el.firstChild.scrollTop;
+  if (!home) try {
+    if (ups.length < deep) { home = 1; history.go(ups.length - deep); return; }
+    if (deep && String(history.state.way) !== String(ups.slice(0, deep))) history.replaceState({ way: ups.slice(0, deep) }, "");
+    while (deep < ups.length) { history.pushState({ way: ups.slice(0, deep + 1) }, ""); deep++; }
+  } catch (e) { home = 0; }
+}
+/* closed by Back: the page under it stands where it stood, unless the user moved it since, and the keyboard is back on what opened it */
+function goBack(n) {
+  const f = from[n] || { at: [] }, pi = items.page.el.firstChild, to = f.at.map(([el, y, then]) => [el, el.scrollTop === then ? y : el.scrollTop]), p = to.find(x => x[0] === pi);
+  if (!isTab(n) && S.open && p) stand = f.open === S.open ? p[1] : pi.scrollTop;
+  if (isTab(n)) ACT.close(); else if (n === "deadline") { const d = X.deadline.live(S); if (d) S.told = d.key; render(); } else { X.shut(n); X.sync(S); }
+  stand = null; for (const [el, y] of to) if (el !== pi && el.isConnected) el.scrollTop = y;
+  const ok = x => x.isConnected && x.offsetWidth && !x.closest("[inert],.out,.x-out"), b = f.b && (ok(f.b) ? f.b : [...document.querySelectorAll(f.sel)].find(ok)); if (b) { hush = true; b.focus({ preventScroll: true, focusVisible: f.keys }); hush = false; }
+}
+function goOn(n) {
+  by = { ...from[n], open: S.open, at: stood() };
+  if (isTab(n)) { stand = left[n] ?? null; if (n === "tab:doc" && wasPreview && S.step === "trip") ACT["doc-show"](); else if (TAB[n.slice(4)]) ACT.open(n.slice(4)); stand = null; }
+  else if (n === "deadline") { S.told = null; render(); }
+  else if (n === "panel" ? !["wall", "reading"].includes(S.step) : n !== "sheet" || S.step === "trip") { ACT[n === "panel" ? "ask" : n](); X.again(n); }
+  steps(); by = null;
+}
+addEventListener("popstate", e => { const n = deep - depth(e.state); deep -= n; if (home) { home = 0; return steps(); }
+  const way = e.state && (e.state.way || ["tab:" + e.state.tab]) || [];
+  if (n > 0) ups = order(ups);
+  /* the browser has moved the page itself, or a sheet stood on a phone: nothing moves a second time */
+  for (const w of n > 0 ? ups.slice(-n).reverse() : way.filter(w => !ups.includes(w))) { flat = !!e.hasUAVisualTransition || phone && !isTab(w); X.quick(flat, () => n > 0 ? goBack(w) : goOn(w)); flat = false; }
+  steps(); });
 function askOnce() { if (S.step !== "wall" || S.quiet) return; S.asking = true; render(); }
 
 let opener = null, byKeys = false, hush = false; /* hush: the keyboard comes back to a tab by itself, so its name stays closed */
@@ -1794,7 +1865,12 @@ function around() {
   X.keep(S, PAST); X.strip(S, $(".proto"), on); X.sync(S); X.deadline(S, items[slot()].el, on);
 }
 Object.assign(ACT, {
-  guide() { count("guide"); X.guide(S, $(".win"), { ...on, strip: $(".proto") }); X.sync(S); },
+  guide() { count("guide"); X.guide(S, $(".win"), { ...on, closed: () => { X.sync(S); const e = document.activeElement; if (e === document.body || e.closest(".x-guide")) $(".proto [data-x=guide]").focus({ preventScroll: true }); } }); X.sync(S); },
+  /* the walk through's Back: the page's own Undo. A flight changed on its own page is put back there. The yes has no Undo, so there it brings Ace's question back, as it was */
+  "walk-back"(n) {
+    if (PAST.length) return ACT.undo(); if (+n === 3 && S.out !== 27) { S.open = null; return ACT.flight(27); }
+    calm(); X.shut("panel", { now: true }); X.keep.forget(); items.lost.mute = true; items.bar.el.classList.remove("turned"); items.bar.key = ""; TRIP.forEach(id => items[id].el.classList.remove("read")); S = { ...FRESH(), out: S.out, asking: true }; render({ delay: true });
+  },
   notes() { count("notes"); X.notes(S, $(".win"), { ...on, closed: () => render() }); render(); },
   sheet() { X.sheet(S, document.body, { ...on, pictures: id => items[id] }); S.sheetSeen = true; render(); },
   nights: k => { keep(); S.kyoto = +k; S.open = null; render({ delay: true }); },
@@ -1816,9 +1892,9 @@ const COUNT = { at: () => location, url: COUNT_URL, host: COUNT_HOST, sent: new 
 const countOn = (at = COUNT.at()) => { let off = false; try { if (/(^#|&)nocount\b/.test(at.hash)) localStorage.setItem(NOCOUNT_KEY, "1"); off = localStorage.getItem(NOCOUNT_KEY) === "1"; } catch (e) { } return !!(COUNT.url.includes("{step}") && COUNT.host && at.protocol !== "file:" && at.hostname === COUNT.host && !off); };
 function count(step) { if (!COUNT_STEPS.includes(step) || COUNT.sent.has(step) || !countOn()) return; COUNT.sent.add(step); COUNT.send(COUNT.url.replace("{step}", step)); }
 
-build(); count("visit"); X.use({ heard: (n, p) => { const f = COUNT_AT[n]; if (f) count(f(p)); }, counts: () => countOn() && COUNT_LINE, HOTEL, LEGS, TICKETS, PASS, RATE, FARE, OUT, lands, inOf, offBy, gap, raise, hushed, ours, notDay, since, nights, total, sleeps, stayCost, lostN, lostCost, pick, claim, answers, youSaid, saidOf, stale: () => docStale(), docked: () => stage.clientWidth >= 1140, long, TAB, IMG, PIC, fav, icon: I, yen, gbp, fmt, dow });
+build(); count("visit"); X.use({ steps: trail, heard: (n, p) => { const f = COUNT_AT[n]; if (f) count(f(p)); }, counts: () => countOn() && COUNT_LINE, HOTEL, LEGS, TICKETS, PASS, RATE, FARE, OUT, lands, inOf, offBy, gap, raise, hushed, ours, notDay, since, nights, total, sleeps, stayCost, lostN, lostCost, pick, claim, answers, youSaid, saidOf, stale: () => docStale(), docked: () => stage.clientWidth >= 1140, long, TAB, IMG, PIC, fav, icon: I, yen, gbp, fmt, dow });
 { /* back after a reload: the pictures stand where they stood */
-  const k = X.keep.load(); if (k) { S = Object.assign(FRESH(), k.state); PAST = k.past; } try { if (history.state && history.state.tab) { home++; history.back(); } } catch (e) { } render({ now: true }); if (k) X.kept(S, $(".win"), { at: k.at }); }
+  const k = X.keep.load(); if (k) { S = Object.assign(FRESH(), k.state); PAST = k.past; } try { deep = depth(history.state); } catch (e) { } render({ now: true }); if (k) X.kept(S, $(".win"), { at: k.at }); }
 (async () => {
   await Promise.all([...document.querySelectorAll(".t img")].map(i => i.decode().catch(() => { })));
   const t0 = performance.now(); TABS.map(t => items[t.id]).sort((a, c) => (a.v.x + a.v.y * 1.4) - (c.v.x + c.v.y * 1.4)).forEach((i, k) => setTimeout(() => i.el.classList.remove("load"), Math.max(0, 260 - t0 * .1) + 340 * (1 - Math.pow(.86, k))));
