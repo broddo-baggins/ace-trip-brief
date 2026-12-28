@@ -9,11 +9,11 @@ zsh tests/run.sh index.html look,undo     only the runs whose name starts with t
 
 Needs zsh, Chrome and Node 22 or later. It starts its own headless Chrome with its own profile, walks the page, writes the result and closes that Chrome. It installs nothing, and nothing leaves the machine. The last line is `SELFTEST PASS` or `SELFTEST FAIL: n of m checks`; the exit code is 0 or 1.
 
-Last run, 28 Dec 2026, on `v2.0`: 9,320 checks in 93 runs, all pass from disk.
+Last run, 28 Dec 2026, on `v2.0.1`: 9,474 checks in 99 runs, all pass from disk.
 
 | Runs | What they check | Sizes |
 |---|---|---|
-| `look` | every state: no word cut or covered, contrast 4.5 to 1 measured on the pixels, 44 px for a thumb, at most 25 words from Ace, one main action | 1440 x 900, 1280 x 720, 390 x 844, 360 x 640, light and dark |
+| `look` | every state: no word cut or covered, contrast 4.5 to 1 measured on the pixels, 44 px for a thumb (32 px high in the prototype's own bar at the foot, and the open tab pages are not measured), at most 25 words from Ace, one main action | 1440 x 900, 1280 x 720, 390 x 844, 360 x 640, light and dark |
 | `path` | the whole story by real presses: the question, the empty night, the fix, the hotels, the trains, the trip, the Doc | 1440, 390 |
 | `facts` | every number is worked out again from `tests/facts.md`, and the tab a fact names says the same | 1440, 390 |
 | `pages` | the 14 tab pages can be read, and each picture has a text | 1440, 390, light and dark |
@@ -25,6 +25,10 @@ Last run, 28 Dec 2026, on `v2.0`: 9,320 checks in 93 runs, all pass from disk.
 | `back` | "That's not right" on the empty night and on the pick, and the day of the flight: the pictures, the tabs, the sheet, the calendar file and the Doc follow, and Ace never says the same thing twice | 1440, 1280, 390, 360, light and dark |
 | `preview` | the Doc's preview follows every change while it is open; the Doc holds exactly what was on the screen at "Add it", also after later changes and a reload; Undo takes it out in front of you | 1440, 390, light and dark, and 1024 |
 | `wide` | every state at the widths between a phone and a laptop, on the narrowest phone and on a low laptop: nothing cut or covered, every button whole and in reach | 744, 768, 820, 900, 1024, 1180, 320 and 1366 x 657, light and dark |
+| `wide-notes` | the question with Build notes open beside it: it keeps clear of its button, and every title has room for its longest word | 1440, and four widths from 1380 to 1680 |
+| `beside` | the three hotels with Ask Ace open beside them: a night only one hotel has stands whole inside its card, for a night left empty, a night wanted, and a flight on Sunday | every 20 px from 1280 to 1600 |
+| `resized` | the empty night while the window changes its size: the words are those of the new size, and none lies on another | six changes, between 720 and 1440 wide |
+| `sideways` | the empty night on a phone held sideways: both amounts can be read, nothing cut or covered, also turned upright and back | 844 x 390, 844 x 340, 812 x 375, 932 x 430, light and dark |
 | `ways` | the browser's Back and Forward, Ask Ace before there is anything to show, "Forget this trip", the tab named for four nights | 1440, 390 |
 | `labels` | a label leaves where it stands and never turns into another | 1440, 390, 1024 |
 | `short` | how many presses of Tab to the first buttons | 1440 |
@@ -45,4 +49,6 @@ All runs but `real` move the page's clock by hand, 1/60 of a second at a time, s
 - Motion was measured and seen in frames, not watched live.
 - No real calendar app has opened the calendar file.
 - Between 390 and 1280 px, six widths were tested, not every one.
+- A window that changes its size while the page is open: only the empty night, in the six changes above, and the three hotels beside Ask Ace.
+- A phone held sideways: only the empty night, and not the size of its buttons. The other steps are made for a phone held upright; the question and its button do not fit sideways.
 - Back and Forward were tested as history steps, not as a swipe on a real phone.

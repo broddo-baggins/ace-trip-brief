@@ -45,7 +45,7 @@ Open the live link, or open `index.html` in Chrome from disk. It is one file and
 
 ## Tests
 
-`tests/` walks the page with real mouse, touch and keyboard presses in Chrome: 9,320 checks in 93 runs, on laptop, tablet and phone sizes, light and dark. Last run, 28 Dec 2026, on `v2.0`: all pass from disk. See [TESTING.md](TESTING.md).
+`tests/` walks the page with real mouse, touch and keyboard presses in Chrome: 9,474 checks in 99 runs, on laptop, tablet and phone sizes, light and dark. Last run, 28 Dec 2026, on `v2.0.1`: all pass from disk. See [TESTING.md](TESTING.md).
 
 ```
 zsh tests/run.sh
@@ -59,6 +59,7 @@ The live link adds 1 to a plain counter when the page is opened, and when a visi
 
 ## Versions
 
+- `v2.0.1` (28 Dec 2026): every amount stands whole beside Ask Ace, and the empty night fits a resized window and a phone held sideways.
 - `v2.0` (28 Dec 2026): 14 open tabs become a row of pictures in date order, and two facts that do not fit do not touch.
 - `v1.4` (16 Dec 2026): three hotels are priced for the same 4 nights, with Ace's pick and the plain reason for it.
 - `v1.3.2` (6 Dec 2026): the top bar fits on a phone, and "What Ace records" lists its numbers as text.
